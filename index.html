@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwasthaNet - Adaptive Health & Environmental Risk Intelligence</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Main Application Container -->
+    <div id="app" class="app-container">
+
+        <!-- DISCLAIMER OVERLAY (Always visible on first load) -->
+        <div id="disclaimerScreen" class="screen active">
+            <div class="disclaimer-container">
+                <div class="disclaimer-header">
+                    <h1>⚕️ SwasthaNet</h1>
+                    <p class="subtitle">Adaptive Health & Environmental Risk Intelligence Platform</p>
+                </div>
+
+                <div class="disclaimer-content">
+                    <div class="disclaimer-box">
+                        <h3>⚠️ Important Disclaimer</h3>
+                        <p>
+                            <strong>🇮🇳 SwasthaNet is designed for Indian users only.</strong>
+                        </p>
+                        <p>
+                            <strong>SwasthaNet is NOT a medical diagnostic tool.</strong>
+                        </p>
+                        <p>
+                            This application is optimized for Indian health context and provides <strong>preventive
+                                insights</strong> and <strong>early risk awareness</strong>
+                            based on personal health data you enter. It uses AI-assisted analysis to identify trends and
+                            patterns
+                            in your health indicators, not to diagnose medical conditions.
+                        </p>
+                        <p>
+                            <strong>Always consult qualified healthcare professionals for medical advice, diagnosis, or
+                                treatment.</strong>
+                        </p>
+                        <p style="color: #ef4444; font-weight: bold; font-size: 13px;">
+                            ⚠️ <strong>FOR INDIAN USERS ONLY:</strong> This application is designed, tested, and
+                            intended exclusively for users located in India.
+                            By using this app, you confirm you are in India and accept these terms.
+                        </p>
+                    </div>
+
+                    <div class="disclaimer-box info-box">
+                        <h4>🔒 Your Privacy & Security</h4>
+                        <ul>
+                            <li>✓ All data stays on your device (100% offline)</li>
+                            <li>✓ No cloud storage, no servers, no tracking</li>
+                            <li>✓ You can delete your data anytime</li>
+                            <li>✓ Data used solely for personal health insights</li>
+                            <li>✓ No third-party access or sharing</li>
+                        </ul>
+                    </div>
+
+                    <div class="disclaimer-box">
+                        <h4>🎯 What SwasthaNet Does</h4>
+                        <ul>
+                            <li>✓ Tracks your personal health patterns</li>
+                            <li>✓ Identifies trends and deviations from your baseline</li>
+                            <li>✓ Provides preventive guidance</li>
+                            <li>✓ Generates personalized wellness recommendations</li>
+                            <li>✓ Adapts to your age, occupation, and location</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <button id="acceptDisclaimer" class="btn-primary btn-large">
+                    I Understand & Accept - Continue
+                </button>
+            </div>
+        </div>
+
+        <!-- PROFILE CREATION SCREEN -->
+        <div id="profileScreen" class="screen">
+            <div class="screen-header">
+                <h1>📋 Health Profile Setup</h1>
+                <p>This helps SwasthaNet understand your context and provide personalized insights.</p>
+            </div>
+
+            <div class="form-container">
+                <div class="form-group">
+                    <label for="age">Age (years)</label>
+                    <input type="number" id="age" min="1" max="120" placeholder="Enter your age" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="sex">Sex</label>
+                    <select id="sex" required>
+                        <option value="">Select...</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="height">Height (cm)</label>
+                    <input type="number" id="height" min="50" max="250" placeholder="e.g., 170" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="weight">Weight (kg)</label>
+                    <input type="number" id="weight" min="20" max="300" step="0.1" placeholder="e.g., 75.5" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="occupation">Occupation</label>
+                    <select id="occupation" required>
+                        <option value="">Select...</option>
+                        <option value="student">Student</option>
+                        <option value="worker">Office/Indoor Worker</option>
+                        <option value="farmer">Farmer/Agricultural Worker</option>
+                        <option value="laborer">Manual Laborer</option>
+                        <option value="elderly">Elderly (Retired)</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="locationType">Location Type</label>
+                    <select id="locationType" required>
+                        <option value="">Select...</option>
+                        <option value="urban">Urban (City)</option>
+                        <option value="semi-urban">Semi-Urban (Town)</option>
+                        <option value="rural">Rural (Village/Countryside)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="locationName">📍 Your City/Village Name</label>
+                    <input type="text" id="locationName" placeholder="e.g., Bangalore, Indore, Ajmer, Darbhanga"
+                        required>
+                    <small>This helps us provide location-specific health and environmental guidance</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="medicalConditions">Known Medical Conditions (optional)</label>
+                    <textarea id="medicalConditions" placeholder="e.g., Diabetes, Hypertension, Asthma, etc. (optional)"
+                        rows="3"></textarea>
+                </div>
+
+
+
+                <button id="submitProfile" class="btn-primary btn-large">Create Profile & Start</button>
+            </div>
+        </div>
+
+        <!-- EDIT PROFILE MODAL -->
+        <div id="editProfileModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>✏️ Edit Profile</h2>
+                    <button class="btn-close" id="closeEditModal">&times;</button>
+                </div>
+                <div class="form-container">
+                    <div class="form-group">
+                        <label for="editAge">Age (years)</label>
+                        <input type="number" id="editAge" min="1" max="120">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editWeight">Current Weight (kg)</label>
+                        <input type="number" id="editWeight" min="20" max="300" step="0.1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editLocation">Location (City, State)</label>
+                        <input type="text" id="editLocation" placeholder="e.g. Rampur, UP">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editOccupation">Occupation</label>
+                        <select id="editOccupation">
+                            <option value="student">Student</option>
+                            <option value="worker">Office/Indoor Worker</option>
+                            <option value="farmer">Farmer/Agricultural Worker</option>
+                            <option value="laborer">Manual Laborer</option>
+                            <option value="elderly">Elderly (Retired)</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editMedicalConditions">Medical Conditions</label>
+                        <textarea id="editMedicalConditions" rows="3"></textarea>
+                    </div>
+
+                    <button id="saveProfileEdit" class="btn-primary">Save Changes</button>
+                    <button id="deleteProfile" class="btn-danger">Delete All Data & Reset</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN DASHBOARD SCREEN -->
+        <div id="dashboardScreen" class="screen">
+            <!-- Sidebar Toggle Button (Mobile) -->
+            <button id="sidebarToggle" class="sidebar-toggle" title="Menu">☰</button>
+
+            <!-- PROFESSIONAL SIDEBAR -->
+            <aside id="sidebar" class="sidebar">
+                <div class="sidebar-header">
+                    <h2>⚙️ Account</h2>
+                    <button id="sidebarClose" class="sidebar-close">✕</button>
+                </div>
+
+                <div class="sidebar-content">
+                    <!-- Profile Quick View -->
+                    <div class="profile-card">
+                        <div class="profile-avatar">
+                            <span id="profileInitial">U</span>
+                        </div>
+                        <div class="profile-details">
+                            <h3 id="sidebarProfileName">User Profile</h3>
+                            <p id="sidebarProfileAge" class="profile-meta">Age & Details</p>
+                        </div>
+                    </div>
+
+                    <!-- Profile Actions -->
+                    <div class="sidebar-section">
+                        <h4 class="section-title">Profile Management</h4>
+                        <button id="editProfileBtn" class="sidebar-action-btn">
+                            <span class="icon">✏️</span>
+                            <span>Edit Profile</span>
+                        </button>
+                        <button id="viewProfileBtn" class="sidebar-action-btn">
+                            <span class="icon">👁️</span>
+                            <span>View Details</span>
+                        </button>
+                    </div>
+
+                    <!-- Data Management -->
+                    <div class="sidebar-section">
+                        <h4 class="section-title">Data Management</h4>
+                        <button id="exportDataBtn" class="sidebar-action-btn">
+                            <span class="icon">💾</span>
+                            <span>Export Data</span>
+                        </button>
+                        <button id="resetDataBtn" class="sidebar-action-btn danger">
+                            <span class="icon">🔄</span>
+                            <span>Reset App Data</span>
+                        </button>
+                        <button id="deleteAllBtn" class="sidebar-action-btn danger">
+                            <span class="icon">🗑️</span>
+                            <span>Delete All & Reset</span>
+                        </button>
+                    </div>
+
+                    <!-- App Info -->
+                    <div class="sidebar-section">
+                        <h4 class="section-title">Information</h4>
+                        <button id="aboutBtn" class="sidebar-action-btn">
+                            <span class="icon">ℹ️</span>
+                            <span>About SwasthaNet</span>
+                        </button>
+                        <button id="disclaimerBtn" class="sidebar-action-btn">
+                            <span class="icon">⚠️</span>
+                            <span>View Disclaimer</span>
+                        </button>
+                        <button id="helpBtn" class="sidebar-action-btn">
+                            <span class="icon">❓</span>
+                            <span>Help & Support</span>
+                        </button>
+                    </div>
+
+                    <!-- Statistics -->
+                    <div class="sidebar-section">
+                        <h4 class="section-title">Statistics</h4>
+                        <div class="stat-item">
+                            <span class="stat-label">Health Checks:</span>
+                            <span id="totalChecks" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Days Tracked:</span>
+                            <span id="dayTracked" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Baseline Status:</span>
+                            <span id="baselineStatusSidebar" class="stat-value">Building...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-footer">
+                    <p>SwasthaNet v1.0</p>
+                    <p class="footer-text">Prevention • Awareness • Intelligence</p>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <div class="main-content">
+                <!-- Top Navigation Bar -->
+                <div class="navbar">
+                    <div class="navbar-left">
+                        <h1 class="app-title">🏥 SwasthaNet</h1>
+                    </div>
+                    <button id="profileBtn" class="btn-icon" title="Account Settings">⚙️</button>
+                </div>
+
+                <!-- Profile Summary Card -->
+                <div class="profile-summary">
+                    <div class="profile-info">
+                        <h2 id="profileName">User</h2>
+                        <p id="profileContext" class="context-label">Initializing...</p>
+                    </div>
+                    <button id="refreshRisk" class="btn-refresh" title="Refresh Risk Assessment">🔄</button>
+                </div>
+
+                <!-- WEATHER BADGE (National Award Feature) -->
+                <div id="weatherBadge" class="weather-badge" style="display: none;">
+                    <div class="weather-info">
+                        <span id="weatherIcon" class="weather-icon">🌤️</span>
+                        <div class="weather-text-col">
+                            <span id="weatherLocation" class="weather-location">Location</span>
+                            <span id="weatherTemp" class="weather-temp">--°C</span>
+                        </div>
+                    </div>
+                    <span id="weatherDesc" class="weather-desc">Loading...</span>
+                </div>
+
+                <!-- CURRENT RISK STATUS CARD -->
+                <div id="riskCard" class="risk-card">
+                    <div class="risk-header">
+                        <h2>💓 Current Health Status</h2>
+                        <span id="lastUpdateTime" class="timestamp">No data yet</span>
+                    </div>
+                    <div id="riskSummary" class="risk-summary-content">
+                        <p class="empty-state">No health checks recorded yet. Start by entering today's health data.</p>
+                    </div>
+                </div>
+
+                <!-- QUICK HEALTH SUMMARY -->
+                <div id="healthSummaryCard" class="section info-section"
+                    style="background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border-left: 5px solid #22c55e;">
+                    <h3>📝 Simple Health Summary</h3>
+                    <p id="healthSummaryText" style="font-size: 16px; color: #166534; line-height: 1.5;">
+                        Your summaries will appear here once you start tracking.
+                    </p>
+                </div>
+
+                <!-- DAILY HEALTH CHECK SECTION -->
+                <div class="section">
+                    <h2 id="healthCheckTitle">📊 Today's Health Check</h2>
+                    <div id="healthCheckForm" class="health-check-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="sleepDuration" id="sleepLabel">Sleep Duration (hours)</label>
+                                <div class="input-with-value">
+                                    <input type="range" id="sleepDuration" min="0" max="12" step="0.5" value="7">
+                                    <span id="sleepValue" class="value-display">7h</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="fatigueLevel" id="fatigueLabel">Fatigue Level (1 = Refreshed, 10 =
+                                    Exhausted)</label>
+                                <div class="input-with-value">
+                                    <input type="range" id="fatigueLevel" min="1" max="10" value="5">
+                                    <span id="fatigueValue" class="value-display">5</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="exertionLevel" id="physicalLabel">Physical Exertion</label>
+                                <select id="exertionLevel">
+                                    <option value="low">Low (Minimal activity)</option>
+                                    <option value="medium" selected>Medium (Moderate activity)</option>
+                                    <option value="high">High (Intense activity)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="stressLevel" id="stressLabel">Stress Level (1 = Calm, 10 = Very
+                                    Stressed)</label>
+                                <div class="input-with-value">
+                                    <input type="range" id="stressLevel" min="1" max="10" value="5">
+                                    <span id="stressValue" class="value-display">5</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="symptoms" id="symptomsLabel">Symptoms or Notes (optional)</label>
+                            <textarea id="symptoms" placeholder="e.g., headache, joint pain, dizziness, etc."
+                                rows="3"></textarea>
+                        </div>
+
+                        <button id="submitHealthCheckBtn" class="btn-primary btn-large">💾 Save Health Check</button>
+                    </div>
+                </div>
+
+                <!-- GUIDANCE SECTION -->
+                <div id="guidanceSection" class="section">
+                    <h2 id="guidanceTitle">💡 Personalized Guidance</h2>
+                    <div id="guidanceContent" class="guidance-content">
+                        <p class="empty-state">Guidance will appear after your first health check.</p>
+                    </div>
+                </div>
+
+                <!-- ANALYTICS & TRENDS DASHBOARD -->
+                <div class="section">
+                    <h2 id="trendsTitle">📈 Your Health Trends</h2>
+                    <div class="tabs">
+                        <button class="tab-button active" data-tab="fatigueTab">📉 Fatigue</button>
+                        <button class="tab-button" data-tab="sleepTab">😴 Sleep</button>
+                        <button class="tab-button" data-tab="recoveryTab">⚡ Recovery</button>
+                        <button class="tab-button" data-tab="historyTab">📋 History</button>
+                    </div>
+
+                    <!-- Fatigue Trend Chart -->
+                    <div id="fatigueTab" class="tab-content active">
+                        <div id="fatigueChart" class="chart-container clickable-chart">
+                            <canvas id="fatigueCanvas" width="800" height="400"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Sleep Pattern Chart -->
+                    <div id="sleepTab" class="tab-content">
+                        <div id="sleepChart" class="chart-container clickable-chart">
+                            <canvas id="sleepCanvas" width="800" height="400"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Recovery Balance Chart -->
+                    <div id="recoveryTab" class="tab-content">
+                        <div id="recoveryChart" class="chart-container clickable-chart">
+                            <canvas id="recoveryCanvas" width="800" height="400"></canvas>
+                        </div>
+                        <p class="chart-explanation">
+                            Shows balance between physical exertion and recovery (sleep + rest days).
+                        </p>
+                    </div>
+
+                    <!-- History Tab -->
+                    <div id="historyTab" class="tab-content">
+                        <div id="historyList" class="history-list">
+                            <p class="empty-state">No history yet.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BASELINE STATUS (informational) -->
+                <div id="baselineStatus" class="section info-section">
+                    <h3>📌 Baseline Status</h3>
+                    <p id="baselineText">
+                        Building your personal health baseline... (5-7 days of data needed for accurate AI analysis)
+                    </p>
+                </div>
+
+                <!-- FOOTER -->
+                <div class="footer">
+                    <p>🔒 All data stored locally on your device. No internet required. 100% Private.</p>
+                    <p style="margin-top: 8px; font-size: 12px; color: #666;">
+                        SwasthaNet v1.0 | Built for Prevention, Awareness & Early Risk Flagging
+                    </p>
+                </div>
+            </div>
+        </div>
+        <!-- FULLSCREEN CHART MODAL -->
+        <div id="fullscreenChartModal" class="modal">
+            <div class="modal-content fullscreen-modal-content">
+                <div class="modal-header">
+                    <h2 id="fullscreenChartTitle">Chart View</h2>
+                    <button class="btn-close" id="closeChartModal">&times;</button>
+                </div>
+                <div class="chart-large-container">
+                    <canvas id="fullscreenCanvas" width="1200" height="600"></canvas>
+                </div>
+                <div id="chartStats" class="chart-stats"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="notification-service.js"></script>
+    <script src="ai-engine.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
